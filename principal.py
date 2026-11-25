@@ -31,36 +31,6 @@ def comprimir_archivos():
     # Ruta del archivo ZIP
     ruta_zip = os.path.join(ruta_carpeta_salida, f"{nombre_zip}.extencion")
 
-    # # Crear el ZIP con máxima compresión
-    # # ZIP_DEFLATED con compresslevel=9 = máxima compresión disponible
-    # extencion = ".zip"
-    # with zipfile.ZipFile(
-    #         ruta_zip.replace('.extencion', extencion),
-    #         mode='w',
-    #         compression=zipfile.ZIP_DEFLATED,
-    #         compresslevel=9  # Máximo nivel de compresión (0-9)
-    # ) as zipf:
-    #     for archivo in archivos_a_comprimir:
-    #         ruta_completa = os.path.join(carpeta_actual, archivo)
-    #         # arcname guarda solo el nombre del archivo (sin ruta)
-    #         zipf.write(ruta_completa, arcname=archivo)
-    #         print(f"  ✓ Comprimido: {archivo}")
-
-    # import py7zr
-    # extencion = ".7z"
-    # with py7zr.SevenZipFile(ruta_zip.replace('.extencion', extencion), 'w') as z:
-    #     for archivo in archivos_a_comprimir:
-    #         z.write(os.path.join(carpeta_actual, archivo), archivo)
-    #         print(f"  ✓ Comprimido: {archivo}")
-
-    # import tarfile
-    # extencion = '.tar.xz'
-    # ruta_comprimido = ruta_zip.replace('.extencion', extencion)
-    # with tarfile.open(ruta_comprimido, 'w:xz', preset=9) as tar:
-    #     for archivo in archivos_a_comprimir:
-    #         ruta_archivo = os.path.join(carpeta_actual, archivo)
-    #         tar.add(ruta_archivo, arcname=archivo)
-    #         print(f"  ✓ Comprimido: {archivo}")
 
     import tarfile
     import zstandard as zstd
@@ -74,24 +44,6 @@ def comprimir_archivos():
                     ruta_archivo = os.path.join(carpeta_actual, archivo)
                     tar.add(ruta_archivo, arcname=archivo)
                     print(f"  ✓ Comprimido: {archivo}")
-
-    # import tarfile
-    # extencion = '.tar.bz2'
-    # ruta_comprimido = ruta_zip.replace('.extencion', extencion)
-    # with tarfile.open(ruta_comprimido, 'w:bz2', compresslevel=9) as z:
-    #     for archivo in archivos_a_comprimir:
-    #         ruta_archivo = os.path.join(carpeta_actual, archivo)
-    #         z.add(ruta_archivo, arcname=archivo)
-    #         print(f"  ✓ Comprimido: {archivo}")
-
-    # import tarfile
-    # extencion = '.tar.gz'
-    # ruta_comprimido = ruta_zip.replace('.extencion', extencion)
-    # with tarfile.open(ruta_comprimido, 'w:gz', compresslevel=9) as z:
-    #     for archivo in archivos_a_comprimir:
-    #         ruta_archivo = os.path.join(carpeta_actual, archivo)
-    #         z.add(ruta_archivo, arcname=archivo)
-    #         print(f"  ✓ Comprimido: {archivo}")
 
     # Mostrar resultado
     tamano_zip = os.path.getsize(ruta_zip.replace('.extencion', extencion)) / 1024  # en KB
