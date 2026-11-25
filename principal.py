@@ -1,11 +1,21 @@
 import os
-import zipfile
 from datetime import datetime
+import sys
+
+
+def obtener_carpeta_ejecutable():
+    """Devuelve la carpeta donde está el .exe (si es empaquetado) o el .py (si es script)."""
+    if getattr(sys, 'frozen', False):
+        # Estamos dentro de un ejecutable creado con PyInstaller
+        return os.path.dirname(sys.executable)
+    else:
+        # Estamos ejecutando el script .py directamente
+        return os.path.dirname(os.path.abspath(__file__))
 
 
 def comprimir_archivos():
     # Carpeta donde está el script
-    carpeta_actual = os.path.dirname(os.path.abspath(__file__))
+    carpeta_actual = obtener_carpeta_ejecutable()
 
     # Buscar archivos con extensión .hsv o .sv (sin distinguir mayúsculas)
     extensiones = ('.hsv', '.sv')
@@ -31,7 +41,6 @@ def comprimir_archivos():
     # Ruta del archivo ZIP
     ruta_zip = os.path.join(ruta_carpeta_salida, f"{nombre_zip}.extencion")
 
-
     import tarfile
     import zstandard as zstd
     extencion = ".tar.zst"
@@ -56,3 +65,12 @@ def comprimir_archivos():
 
 if __name__ == "__main__":
     comprimir_archivos()
+    import msvcrt
+
+    print("\nPulsa cualquier tecla para salir...", end="", flush=True)
+    try:
+        import msvcrt
+
+        msvcrt.getch()
+    except ImportError:
+        input()  # fallback para Linux/macOS
