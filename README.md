@@ -1,4 +1,4 @@
-# DiabloZIP
+# DiabloZIP 1.01
 
 > Comprime todos los archivos `.hsv` y `.sv` de una carpeta con la máxima compresión posible (Zstandard nivel 22) y guárdalos en una carpeta con fecha y hora.
 

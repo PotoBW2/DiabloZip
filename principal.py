@@ -63,8 +63,56 @@ def comprimir_archivos():
     print(f"🗂️  Archivos comprimidos: {len(archivos_a_comprimir)}")
 
 
+import glob
+
+
+def limpiar_backups_antiguos():
+    limite_bytes = 1 * 1024 ** 3
+    carpeta_actual = obtener_carpeta_ejecutable()
+    nombre_carpeta_salida = "DiabloZIP Saves"
+    carpeta_salida = os.path.join(carpeta_actual, nombre_carpeta_salida)
+
+    if not os.path.isdir(carpeta_salida):
+        return
+
+    archivos = glob.glob(os.path.join(carpeta_salida, "*.tar.zst"))
+
+    if len(archivos) <= 1:
+        return
+
+    # Ordenar por fecha de modificación (más viejo primero)
+    archivos.sort(key=lambda f: os.path.getmtime(f))
+
+    # Calcular tamaño total actual
+    def tamano_total():
+        return sum(os.path.getsize(f) for f in glob.glob(os.path.join(carpeta_salida, "*.tar.zst")))
+
+    total = tamano_total()
+
+    if total <= limite_bytes:
+        return  # No hace falta limpiar
+
+    print(f"\n🧹 Carpeta de backups supera 1 GB ({total / 1024 ** 3:.2f} GB). Limpiando...")
+
+    # Borrar del más viejo al más nuevo, dejando siempre al menos 1
+    while total > limite_bytes and len(archivos) > 1:
+        archivo_viejo = archivos.pop(0)  # el más antiguo
+        try:
+            tamano_archivo = os.path.getsize(archivo_viejo)
+            os.remove(archivo_viejo)
+            total -= tamano_archivo
+            print(f"  🗑️  Eliminado: {os.path.basename(archivo_viejo)}")
+        except OSError as e:
+            print(f"  ⚠️  No se pudo borrar {archivo_viejo}: {e}")
+            break
+
+    print(f"✅ Tamaño final de la carpeta: {total / 1024 ** 2:.2f} MB")
+
+
 if __name__ == "__main__":
     comprimir_archivos()
+    limpiar_backups_antiguos()
+
     import msvcrt
 
     print("\nPulsa cualquier tecla para salir...", end="", flush=True)
